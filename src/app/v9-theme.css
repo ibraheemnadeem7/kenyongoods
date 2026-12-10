@@ -1,0 +1,70 @@
+/* v9 (2026-11-28, docs/decisions.md): the site's look, taken from Weee! (screen recording of weee.com) in Kenyon
+   purple. The root layout puts .km-v9 on <body>, so it covers every page. Two layers:
+   1. --w-* tokens for the v9 screens (src/components/v9/), used through Tailwind's var shorthand: bg-(--w-tile).
+   2. The v8 km-* tokens re-pointed at the v9 palette, font and corner sizes, so every v8 screen still used inside
+      the v9 frame (sell, messages, profiles, forms, impact) picks up the same look without being rewritten.
+   To go back to the v8 look, take "km-v9" off <body> in src/app/layout.tsx and put the v8 home back in src/app/page.tsx. */
+.km-v9 {
+  /* Kenyon colors (2026-11-30): Slate Blue #432C91 (PMS 2104 C), Black #231F20, White (teamcolorcodes.com). */
+  --w-brand: #432c91; /* Kenyon Slate Blue: wordmark, listing titles, picked sidebar item */
+  --w-brand-ink: #33216f;
+  --w-cta: #432c91; /* the one big button, the search button, the quick-add pill */
+  --w-cta-hover: #33216f;
+  --w-link: #432c91; /* More pills, links */
+  --w-tint: #ece9f5; /* pickup box, selected rows: Slate Blue at about 10% */
+  --w-tint-strong: #ddd7ee;
+  --w-tile: #f4f3f7; /* photo tiles */
+  --w-ink: #231f20; /* Kenyon Black */
+  --w-ink-2: #474346;
+  --w-muted: #6a666a; /* 5.6:1 on white */
+  --w-line: #e6e4ea;
+  --w-price: #c8102e; /* prices and countdowns */
+  --w-price-tint: #fde7ea;
+  --w-free: #13804a;
+  --w-free-tint: #e3f4ea;
+  --w-promo: #ffd83a; /* the banner on top */
+  --w-shadow: 0 1px 2px rgba(35, 31, 32, 0.08), 0 4px 14px rgba(35, 31, 32, 0.1);
+  --w-sans: "Poppins", "Inter Variable", system-ui, sans-serif; /* Weee!'s brand font (weee.com/company/design/language/typography/brand-fonts) */
+
+  /* 2. v8 tokens on the v9 palette */
+  --color-km-ink: #231f20;
+  --color-km-button: #432c91;
+  --color-km-button-hover: #33216f;
+  --color-km-text-2: #474346;
+  --color-km-text-3: #6a666a;
+  --color-km-icon-muted: #8b878b;
+  --color-km-fill: #f4f3f7;
+  --color-km-fill-strong: #e6e3ee;
+  --color-km-line: #e6e4ea;
+  --color-km-skeleton: #efeef3;
+  --color-km-red: #c8102e;
+  --color-km-green: #13804a;
+  --color-km-yellow: #ffd83a;
+  --color-km-promo: #fff1c2;
+  --color-km-scrim: rgb(35 31 32 / 0.45);
+  --font-km: var(--w-sans);
+  --font-km-display: var(--w-sans);
+  --radius-km-badge: 6px;
+  --radius-km-input: 12px;
+  --radius-km-photo: 16px;
+  --radius-km-panel: 20px;
+  --shadow-km-thumb: 0 1px 3px rgb(35 31 32 / 0.14);
+  --shadow-km-float: 0 1px 2px rgb(35 31 32 / 0.08), 0 4px 14px rgb(35 31 32 / 0.12);
+  --shadow-km-menu: 0 4px 20px rgb(35 31 32 / 0.16);
+
+  font-family: var(--w-sans);
+  color: var(--w-ink);
+  background: #ffffff;
+}
+
+.km-v9 button,
+.km-v9 input {
+  font-family: inherit;
+}
+
+.km-v9 .no-scrollbar {
+  scrollbar-width: none;
+}
+.km-v9 .no-scrollbar::-webkit-scrollbar {
+  display: none;
+}

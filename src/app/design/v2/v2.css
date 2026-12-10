@@ -1,0 +1,53 @@
+/* Design v2 (2026-10-31): the "Gambier Goods v2" design system tokens (its tokens.json), scoped to .gg-v2 so the rest of
+   the app is untouched. Components use them through Tailwind's var shorthand, e.g. bg-(--gg-paper), text-(--gg-muted). */
+.gg-v2 {
+  --gg-paper: #f5f3ee; /* page ground */
+  --gg-surface: #ffffff; /* header, panels, sheets, inputs, secondary buttons */
+  --gg-sunken: #ece9e2; /* photo placeholder, search fill, segmented track */
+  --gg-line: #e2ded5; /* decorative hairlines only */
+  --gg-control: #8a8494; /* 1px border on inputs, selects, secondary buttons (3:1+) */
+  --gg-ink: #17141e; /* titles, prices, values */
+  --gg-ink-2: #46414f; /* inactive tabs, nav labels */
+  --gg-muted: #67616f; /* meta, labels, struck prices */
+  --gg-brand: #6d28d9; /* the logo purple: primary buttons, active tab, unread, focus */
+  --gg-brand-hover: #5b21b6;
+  --gg-brand-ink: #5b21b6; /* purple as text: next drop, countdown, leading bid */
+  --gg-brand-tint: #efe8fc; /* "is live" banner, selected menu option, field halo */
+  --gg-free: #1b6b43; /* Free, and only Free */
+  --gg-free-tint: #e2f0e7; /* % off pill, top-bidder note */
+  --gg-success-ink: #14653a;
+  --gg-warning-tint: #fff3d1;
+  --gg-warning-ink: #6b4e00;
+  --gg-danger: #b42318;
+  --gg-shadow-sm: 0 1px 2px rgba(23, 20, 30, 0.08);
+  --gg-shadow-pop: 0 10px 30px rgba(23, 20, 30, 0.12), 0 1px 3px rgba(23, 20, 30, 0.08);
+  --gg-sans: "Instrument Sans Variable", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --gg-mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+
+  font-family: var(--gg-sans);
+  background: var(--gg-paper);
+  color: var(--gg-ink);
+}
+
+.gg-v2 button,
+.gg-v2 input,
+.gg-v2 select,
+.gg-v2 textarea {
+  font: inherit;
+}
+
+/* Data in mono: course codes, countdowns, counts, times ago. */
+.gg-v2 .gg-mono {
+  font-family: var(--gg-mono);
+}
+
+/* Uppercase mono labels: fact names, column heads, eyebrows. */
+.gg-v2 .gg-label {
+  font-family: var(--gg-mono);
+  font-size: 11px;
+  line-height: 16px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--gg-muted);
+}

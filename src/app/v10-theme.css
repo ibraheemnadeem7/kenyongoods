@@ -1,0 +1,70 @@
+/* v10 (2026-12-09, docs/decisions.md): the /v2 pages' look, after the shadcn/ui blocks (ui.shadcn.com/blocks). The
+   /v2 layout puts .km-v10 on the frame, so only /v2 pages use it; the rest of the site is unchanged. Like .km-v9, it
+   re-points the v9 --w-* tokens and the v8 km-* tokens. Since 2026-12-09 every screen in /v2 and /v3 is a v10 one
+   (no older pieces left), all in the same plain look: Inter, zinc
+   greys, thin borders, small corners, Kenyon purple only for the main buttons. */
+.km-v10 {
+  --w-brand: #432c91;
+  --w-brand-ink: #33216f;
+  --w-cta: #432c91;
+  --w-cta-hover: #33216f;
+  --w-link: #18181b;
+  --w-tint: #f3f1f9;
+  --w-tint-strong: #e6e2f2;
+  --w-tile: #f4f4f5;
+  --w-ink: #18181b;
+  --w-ink-2: #3f3f46;
+  --w-muted: #71717a;
+  --w-line: #e4e4e7;
+  --w-price: #dc2626;
+  --w-price-tint: #fef2f2;
+  --w-free: #15803d;
+  --w-free-tint: #f0fdf4;
+  --w-promo: #f4f4f5;
+  --w-shadow: 0 1px 2px rgb(0 0 0 / 0.05), 0 4px 12px rgb(0 0 0 / 0.06);
+  --w-sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+
+  --color-km-ink: #18181b;
+  --color-km-button: #432c91;
+  --color-km-button-hover: #33216f;
+  --color-km-text-2: #3f3f46;
+  --color-km-text-3: #71717a;
+  --color-km-icon-muted: #a1a1aa;
+  --color-km-fill: #f4f4f5;
+  --color-km-fill-strong: #e4e4e7;
+  --color-km-line: #e4e4e7;
+  --color-km-skeleton: #f4f4f5;
+  --color-km-red: #dc2626;
+  --color-km-green: #15803d;
+  --color-km-yellow: #facc15;
+  --color-km-promo: #f3f1f9;
+  --color-km-scrim: rgb(0 0 0 / 0.5);
+  --font-km: var(--w-sans);
+  --font-km-display: var(--w-sans);
+  --radius-km-badge: 6px;
+  --radius-km-input: 8px;
+  --radius-km-photo: 10px;
+  --radius-km-panel: 12px;
+  --shadow-km-thumb: 0 1px 2px rgb(0 0 0 / 0.1);
+  --shadow-km-float: 0 1px 2px rgb(0 0 0 / 0.05), 0 4px 12px rgb(0 0 0 / 0.08);
+  --shadow-km-menu: 0 4px 16px rgb(0 0 0 / 0.1);
+
+  font-family: var(--w-sans);
+  font-feature-settings: "cv11";
+  color: var(--w-ink);
+  background: #ffffff;
+}
+
+.km-v10 button,
+.km-v10 input,
+.km-v10 select,
+.km-v10 textarea {
+  font-family: inherit;
+}
+
+/* Sizes (2026-12-09): /v2 reads a little bigger, closer to the original site. Every v10 size is in rem, so raising the
+   root size from 16px to 18px on /v2 pages scales text, spacing, buttons and cards together by 12.5%. Only while a
+   /v2 page is on screen; the original site keeps 16px. */
+html:has(.km-v10) {
+  font-size: 112.5%;
+}

@@ -1,0 +1,7 @@
+Profile avatars made with DiceBear (https://www.dicebear.com), generated once and saved here as files.
+
+person-01 ... person-12: "Notionists" by Zoish (https://heyzoish.gumroad.com/l/notionists), remixed by DiceBear.
+  License: CC0 1.0 (public domain). No credit required.
+shape-01 ... shape-04: "Thumbs" by DiceBear. License: CC0 1.0 (public domain).
+
+DiceBear code: MIT. Background colors chosen for Kenyon Market.

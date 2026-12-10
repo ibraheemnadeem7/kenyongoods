@@ -1,0 +1,254 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+/* Pinned scroll story only on screens wide AND tall enough to fit it. */
+@custom-variant pin-steps (@media (min-width: 768px) and (min-height: 720px));
+
+/* Base tokens (classic black theme, docs/archive/theme-spec-classic.md). Also feed shadcn/ui.
+   Light mode only for v1. */
+
+:root {
+  --radius: 0.75rem;
+
+  /* Base */
+  --background: #fdfbfc;
+  --foreground: #0a0a0a;
+  --surface: #ffffff;
+  --surface-muted: #f5f1ee;
+  --border: #e8e4e1;
+  --muted-foreground: #56545a;
+  --subtle-foreground: #8a8790;
+  --inverse: #000000;
+  --inverse-muted: #131313;
+
+  /* Accents */
+  --brand-dark: #1b2f26;
+  --success: #117d49;
+  --accent-line: #d2574b;
+  --tag-purple: #deaeff;
+
+  /* shadcn/ui variables, mapped to the theme */
+  --card: var(--surface);
+  --card-foreground: var(--foreground);
+  --popover: var(--surface);
+  --popover-foreground: var(--foreground);
+  --primary: #0a0a0a;
+  --primary-foreground: #ffffff;
+  --secondary: var(--surface);
+  --secondary-foreground: var(--foreground);
+  --muted: var(--surface-muted);
+  --accent: var(--surface-muted);
+  --accent-foreground: var(--foreground);
+  --destructive: #c7362b;
+  --input: var(--border);
+  --ring: #0a0a0a;
+}
+
+@theme inline {
+  --font-sans: "Inter Variable", system-ui, sans-serif;
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: 12px;
+  --radius-2xl: 16px;
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-surface: var(--surface);
+  --color-surface-muted: var(--surface-muted);
+  --color-border: var(--border);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-subtle-foreground: var(--subtle-foreground);
+  --color-inverse: var(--inverse);
+  --color-inverse-muted: var(--inverse-muted);
+  --color-brand-dark: var(--brand-dark);
+  --color-success: var(--success);
+  --color-accent-line: var(--accent-line);
+  --color-tag-purple: var(--tag-purple);
+
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+}
+
+/* Item card pastels (one per category, see src/lib/categories.ts later) */
+@theme {
+  --color-card-yellow: #fef4c1;
+  --color-card-blue: #dff2ff;
+  --color-card-purple: #e9e3ff;
+  --color-card-green: #cfffe3;
+  --color-card-peach: #fbead0;
+  --color-card-sky: #e3f1fb;
+  --color-card-rose: #fde2e2;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/40;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+/* ---------- Purple theme (second design, used by /purple) ----------
+   Source of truth: docs/archive/theme-spec-purple.md (retired) */
+@theme {
+  --font-display: "Poppins", system-ui, sans-serif;
+  --font-serif: "Instrument Serif", Georgia, serif;
+
+  --color-plum: #6d28d9;        /* primary purple: buttons, accents */
+  --color-plum-hover: #5b21b6;
+  --color-plum-soft: #8b5cf6;   /* icons, eyebrow text */
+  --color-lilac: #f4eeff;       /* card tint */
+  --color-lilac-strong: #e7dcff;/* borders on tinted things, rings */
+  --color-mist: #faf8ff;        /* page wash */
+  --color-ink: #16121f;         /* headlines */
+  --color-ink-muted: #6e6780;   /* body text */
+  --color-ink-faint: #a29bb3;   /* the gray half of split headlines */
+}
+
+/* Home page doors: light lilac at rest, dark purple on hover, focus or click. */
+.door:hover .door-dark,
+.door:focus-visible .door-dark,
+.door:active .door-dark,
+.door[data-pressed] .door-dark {
+  opacity: 1;
+}
+.door:hover .door-title,
+.door:focus-visible .door-title,
+.door:active .door-title,
+.door[data-pressed] .door-title {
+  color: #ffffff;
+}
+.door:hover .door-body,
+.door:focus-visible .door-body,
+.door:active .door-body,
+.door[data-pressed] .door-body {
+  color: rgb(255 255 255 / 0.78);
+}
+.door:hover .door-eyebrow,
+.door:focus-visible .door-eyebrow,
+.door:active .door-eyebrow,
+.door[data-pressed] .door-eyebrow {
+  color: rgb(255 255 255 / 0.85);
+}
+.door:hover .door-cta,
+.door:focus-visible .door-cta,
+.door:active .door-cta,
+.door[data-pressed] .door-cta {
+  background: #ffffff;
+  color: var(--color-plum);
+}
+@media (hover: none) {
+  /* Phones: no hover, so only the tap turns it dark. */
+  .door:hover .door-dark { opacity: 0; }
+  .door:hover .door-title { color: var(--color-ink); }
+  .door:hover .door-body { color: var(--color-ink-muted); }
+  .door:hover .door-eyebrow { color: var(--color-plum); }
+  .door:hover .door-cta { background: var(--color-plum); color: #ffffff; }
+  .door:active .door-dark, .door[data-pressed] .door-dark { opacity: 1; }
+  .door:active .door-title, .door[data-pressed] .door-title { color: #ffffff; }
+  .door:active .door-body, .door[data-pressed] .door-body { color: rgb(255 255 255 / 0.78); }
+  .door:active .door-eyebrow, .door[data-pressed] .door-eyebrow { color: rgb(255 255 255 / 0.85); }
+  .door:active .door-cta, .door[data-pressed] .door-cta { background: #ffffff; color: var(--color-plum); }
+}
+
+/* v2 home (/v2): doors with two buttons inside. Also go dark when a button has keyboard focus. */
+.door-split:focus-within .door-dark { opacity: 1; }
+.door-split:focus-within .door-title { color: #ffffff; }
+.door-split:focus-within .door-body { color: rgb(255 255 255 / 0.78); }
+.door-split:focus-within .door-eyebrow { color: rgb(255 255 255 / 0.85); }
+.door-split:focus-within .door-cta { background: #ffffff; color: var(--color-plum); }
+.door-split:hover .door-cta-alt,
+.door-split:focus-within .door-cta-alt {
+  background: rgb(255 255 255 / 0.12);
+  color: #ffffff;
+  --tw-ring-color: rgb(255 255 255 / 0.55);
+}
+@media (hover: none) {
+  .door-split:hover .door-cta-alt { background: #ffffff; color: var(--color-plum); --tw-ring-color: var(--color-lilac-strong); }
+}
+
+/* Number boxes (prices) without the browser's tiny up/down arrows. */
+input[type="number"] {
+  -moz-appearance: textfield;
+  appearance: textfield;
+}
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+/* ---------------------------------------------------------------------------------------------
+   v8 theme (docs/theme-spec-v8.md section 10). New names only, so nothing older changes.
+   --------------------------------------------------------------------------------------------- */
+
+/* KM Text and KM Display are Inter (the Uber Move test font was removed on 2026-12-09, before open-sourcing). */
+@theme {
+  --font-km: "Inter Variable", system-ui, sans-serif;
+  --font-km-display: "Inter Variable", system-ui, sans-serif;
+
+  --color-km-ink: #000000;
+  --color-km-button: #111111;
+  --color-km-button-hover: #000000;
+  --color-km-text-2: #444444;
+  --color-km-text-3: #5e5e5e;
+  --color-km-icon-muted: #767676;
+  --color-km-fill: #f4f4f4;
+  --color-km-fill-strong: #e8e8e8;
+  --color-km-line: #dfdfdf;
+  --color-km-skeleton: #eeeeee;
+  --color-km-red: #ea0001;
+  --color-km-green: #0e7338;
+  --color-km-yellow: #fed81d;
+  --color-km-promo: #fed2cb;
+  --color-km-scrim: rgb(0 0 0 / 0.55);
+
+  /* Impact page only (/impact, 2026-11-07): the #TeamTrees-style look. Navy sky, orange buttons, hill greens. */
+  --color-impact-navy: #1f3557;
+  --color-impact-orange: #dc582a;
+  --color-impact-orange-dark: #c04a20;
+  --color-impact-leaf: #6e9a2e;
+  --color-impact-leaf-light: #8bb33f;
+  --font-impact: "KM Impact", "Montserrat", system-ui, sans-serif;
+
+  --radius-km-badge: 4px;
+  --radius-km-input: 8px;
+  --radius-km-photo: 12px;
+  --radius-km-panel: 16px;
+
+  --shadow-km-thumb: 0 1px 3px rgb(0 0 0 / 0.16);
+  --shadow-km-float: 0 2px 8px rgb(0 0 0 / 0.16);
+  --shadow-km-menu: 0 4px 16px rgb(0 0 0 / 0.16);
+}
+
+@keyframes km-fade {
+  from { opacity: 0; }
+}
+@keyframes km-slide-in {
+  from { transform: translateX(-100%); }
+}
+@keyframes km-pulse {
+  50% { opacity: 0.6; }
+}
+/* Impact page font: Montserrat (SIL Open Font License, public/fonts/montserrat/LICENSE.txt), the same family
+   teamtrees.org uses. Free to use anywhere. */
+@font-face { font-family: "KM Impact"; src: url("/fonts/montserrat/montserrat-latin-500-normal.woff2") format("woff2"); font-weight: 500; font-display: swap; }
+@font-face { font-family: "KM Impact"; src: url("/fonts/montserrat/montserrat-latin-700-normal.woff2") format("woff2"); font-weight: 700; font-display: swap; }
+@font-face { font-family: "KM Impact"; src: url("/fonts/montserrat/montserrat-latin-900-normal.woff2") format("woff2"); font-weight: 900; font-display: swap; }
+
+
